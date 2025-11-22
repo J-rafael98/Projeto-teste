@@ -1,0 +1,7 @@
+const planos=[{titulo:"Modernização e Sustentabilidade",icone:"fa-leaf",itens:["Diagnóstico das linhas de produção","Introdução de tecnologias limpas e eficientes","Reforço da infraestrutura interna"]},{titulo:"Fortalecimento da Cadeia de Valor",icone:"fa-people-carry-box",itens:["Apoio a pequenos fornecedores","Facilitação de acesso a crédito","Expansão da integração produtiva"]},{titulo:"Pesquisa, Desenvolvimento e Inovação",icone:"fa-flask",itens:["Criação de núcleo interno de P&D","Capacitação técnica contínua","Parcerias com universidades"]},{titulo:"Digitalização e Tecnologia",icone:"fa-microchip",itens:["Modernização digital","Sistemas integrados e IoT","Treinamentos em tecnologias"]},{titulo:"Cooperação Internacional e Suporte",icone:"fa-handshake",itens:["Mapeamento de incentivos internacionais","Parcerias com centros de inovação"]},{titulo:"Monitoramento e Avaliação",icone:"fa-chart-line",itens:["Criação de indicadores","Revisões trimestrais"]}];
+
+const cards=document.getElementById("cards");
+planos.forEach((plano,i)=>{const c=document.createElement("div");c.className="card";c.innerHTML=`<h3><i class="fas ${plano.icone}"></i>${plano.titulo}</h3><ul id="l${i}" style="display:none">${plano.itens.map(x=>`<li>${x}</li>`).join("")}</ul><button onclick="toggle(${i})">Ver Detalhes</button>`;cards.appendChild(c);});
+
+function toggle(id){const e=document.getElementById(`l${id}`);e.style.display=e.style.display==="none"?"block":"none";}
+function toggleMenu(){alert("Menu em desenvolvimento.");}
